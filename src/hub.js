@@ -1,5 +1,6 @@
 /**
- * hub.js — ProjectDaily 허브(/ProjectDaily/)와 이어 주는 연결부. (세 게임 공통, 같은 파일)
+ * hub.js — ProjectDaily 허브(/ProjectDaily/)와 이어 주는 연결부. (게임 공통, 같은 파일)
+ * 원본은 ProjectDaily 레포 common/hub.js — 거기서 고치고 `node scripts/sync-common.mjs`로 각 게임에 복사한다.
  *
  * - 허브(/ProjectDaily/)의 버튼은 `?open=<랜딩 버튼 id>`로 이 페이지를 연다 → 로드 직후 그 버튼을 대신 눌러 준다.
  * - 허브의 지난 퍼즐 달력은 `?archive=YYYY-MM-DD&mode=<모드>`로 연다 → main.js가 넘긴 playArchive로 바로 시작.
@@ -15,8 +16,8 @@ const FROM_HUB_KEY = (slug) => `daily-hub:from:${slug}`;
 let hubSlug = '';
 let fromHub = false;
 
-// 다크 모드는 허브·세 게임이 같이 쓴다 — 어디서 바꾸든 전부 같은 값으로 저장
-const DARK_KEYS = ['daily-dark-mode', 'sudoku-dark-mode', 'trilateral-dark-mode', 'wordship-dark-mode'];
+// 다크 모드는 허브·모든 게임이 같이 쓴다 — 어디서 바꾸든 전부 같은 값으로 저장
+const DARK_KEYS = ['daily-dark-mode', 'sudoku-dark-mode', 'trilateral-dark-mode', 'wordship-dark-mode', 'bwsweeper-dark-mode'];
 export function saveDarkMode(on) {
   try { DARK_KEYS.forEach((k) => localStorage.setItem(k, on ? '1' : '0')); } catch { /* 무시 */ }
 }

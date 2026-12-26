@@ -8,7 +8,7 @@ import { modeOf } from '../game/modes.js';
 
 // 스탠다드는 처음부터 쓰던 키 그대로, 사자성어 등 다른 모드는 모드 이름을 끼운 키에 따로 쌓는다
 const PROGRESS_KEY = (date, mode) => (mode === 'standard' ? `wordship:progress:${date}` : `wordship:progress:${mode}:${date}`);
-const STATS_KEY = (mode) => (mode === 'standard' ? 'wordship:stats' : `wordship:stats:${mode}`);
+export const STATS_KEY = (mode) => (mode === 'standard' ? 'wordship:stats' : `wordship:stats:${mode}`);
 
 function readJSON(key) {
   try {

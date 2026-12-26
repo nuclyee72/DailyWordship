@@ -1,6 +1,7 @@
 /**
  * dateUtil.js — 데일리 경계는 KST(UTC+9) 아침 06:00 고정.
  * (06:00~다음날 05:59:59 가 같은 "그 날"). 브라우저·Node 공용 (Date 표준 API만).
+ * 원본은 ProjectDaily 레포 common/dateUtil.js — 거기서 고치고 `node scripts/sync-common.mjs`로 각 게임에 복사한다.
  *
  * 계산 트릭: "KST 06:00 경계"는 "UTC+3 자정 경계"와 같다(9시간 - 6시간 = 3시간).
  * 그래서 오프셋을 3시간으로 두고 UTC 자정 기준으로 날짜/카운트다운을 뽑는다.
